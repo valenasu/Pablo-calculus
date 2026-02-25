@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pablo Calculus</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- PWA / Offline -->
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#0f2027">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pablo Calculus">
+
+<link rel="apple-touch-icon" href="icon.png">
+
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <h1>🦸 PABLO CALCULUS</h1>
+  <p>Supereroul matematicii</p>
+</header>
+
+<!-- LOGIN -->
+<div id="login" class="screen">
+  <h2>👤 Intră în cont</h2>
+  <input id="playerName" placeholder="Nume (ex: Pablo)" />
+  <br><br>
+  <button onclick="login()">✅ Intră</button>
+</div>
+
+<!-- MENU -->
+<div id="menu" class="screen hidden">
+  <h2>🗺️ Hartă Capitole</h2>
+
+  <p class="statusLine">
+    👤 <span id="who">-</span><br>
+    ⭐ XP Total: <span id="totalXP">0</span>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    🪙 Monede Totale: <span id="totalCoins">0</span>
+  </p>
+
+  <div class="chapters">
+    <button onclick="openChapter(1)">🟢 Capitol 1</button>
+    <button onclick="openChapter(2)">🟡 Capitol 2</button>
+    <button onclick="openChapter(3)">🔴 Capitol 3</button>
+  </div>
+
+  <br>
+  <button onclick="openShop()">🛍 Magazin</button>
+  <button onclick="logout()">🚪 Ieși din cont</button>
+</div>
+
+<!-- LESSONS -->
+<div id="lessons" class="screen hidden">
+  <h2 id="lessonsTitle">📚 Lecții</h2>
+
+  <div class="progressBox">
+    <div>📊 Progres capitol: <b><span id="chapterStars">0</span>/30 ⭐</b></div>
+    <div class="progressBar">
+      <div id="progressFill"></div>
+    </div>
+    <div class="small">Deblocare: lecțiile se deschid pe rând.</div>
+  </div>
+
+  <div id="lessonsList" class="lessonsGrid"></div>
+
+  <br>
+  <button onclick="backToMenu()">⬅ Înapoi</button>
+</div>
+
+<!-- GAME -->
+<div id="game" class="screen hidden">
+  <h2 id="question"></h2>
+
+  <div id="timerBar">
+    <div id="timerFill"></div>
+  </div>
+
+  <p class="statusLine">
+    🎯 XP Lecție: <span id="lessonXP">0</span>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    🎯 Monede Lecție: <span id="lessonCoins">0</span>
+  </p>
+
+  <p class="statusLine">
+    ⭐ XP Total: <span id="totalXP2">0</span>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    🪙 Monede Totale: <span id="totalCoins2">0</span>
+  </p>
+
+  <div id="answers" class="answersGrid"></div>
+
+  <div id="resultBox" class="resultBox hidden"></div>
+
+  <br>
+  <button onclick="backToLessons()">⬅ Lecții</button>
+</div>
+
+<!-- SHOP -->
+<div id="shop" class="screen hidden">
+  <h2>🛍 Magazin Costume</h2>
+  <p>Costum nou = 50 🪙 (din monedele TOTALE)</p>
+  <button onclick="buySkin()">Cumpără costum</button>
+  <br><br>
+  <button onclick="backToMenu()">⬅ Înapoi</button>
+</div>
+
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
